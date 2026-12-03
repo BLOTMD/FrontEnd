@@ -1,9 +1,13 @@
-# FrontEnd loja de hardware
 
-##João e Gabriel
+#João e Gabriel
 
-##Serve para expor itens para a venda ao público
+#EasyPc
 
-###Cada pagina e aba terá uma pasta diferente
+##Loja online de harware
 
-###Ele será executado com o live server
+##observação
+
+##Nome do banco de dados
+
+###script para criar banco de dados
+
