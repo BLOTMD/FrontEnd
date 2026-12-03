@@ -5,9 +5,9 @@
 
 ##Loja online de harware
 
-##observação
+##Loja feita como projeto inicial para aprender e melhorar as habilidades de programação
 
-##Nome do banco de dados
+##easypc
 
 ###script para criar banco de dados
 
