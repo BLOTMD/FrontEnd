@@ -35,9 +35,10 @@ function Login() {
 
       const resposta: LoginResposta = await Service.POST<LoginInterface, LoginResposta>("login/efetuarLogin", parametros);
 
-      localStorage.setItem("token", resposta.token);
-
       if (resposta.sucesso) {
+        if (resposta.token) {
+          localStorage.setItem("token", resposta.token);
+        }
         navigate("/loja");
         return;
       }
