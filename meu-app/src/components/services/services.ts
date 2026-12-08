@@ -9,7 +9,7 @@ const BASE_URL = "http://localhost:3000"
 
 // Cabeçalhos padrão enviados em toda requisição
 function defaultHeaders(): HeadersInit {
-  const token = localStorage.getItem("token")
+  const token = sessionStorage.getItem("token")
   return {
     "Content-Type": "application/json",
     ...(token ? { Authorization: `Bearer ${token}` } : {}),

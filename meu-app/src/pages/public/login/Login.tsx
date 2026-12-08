@@ -37,7 +37,10 @@ function Login() {
 
       if (resposta.sucesso) {
         if (resposta.token) {
-          localStorage.setItem("token", resposta.token);
+          sessionStorage.setItem("token", resposta.token);
+        } else {
+          setErro("O servidor n\u00e3o retornou um token de acesso");
+          return;
         }
         navigate("/loja");
         return;

@@ -1,5 +1,6 @@
 ﻿import "./App.css";
-import { Link, Navigate, Route, Routes } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import Login from "./pages/public/login/Login";
 import Cadastro from "./pages/public/register/Cadastro";
 import Home from "./pages/public/Home/Home";
@@ -12,11 +13,11 @@ import FazerCadastroDeProduto from "./pages/public/saveproducts/SaveProducts";
 import RemoveProduct from "./pages/public/saveproducts/RemoveProduct";
 
 function RotaProtegida() {
-  if (!localStorage.getItem("token")) {
+  if (!sessionStorage.getItem("token")) {
     return (
       <main style={{ maxWidth: 560, margin: "80px auto", padding: 24, textAlign: "center" }}>
-        <h1>Entre para acessar a loja</h1>
-        <p>Fa&ccedil;a login ou crie uma conta para acessar esta &aacute;rea.</p>
+        <h1>Faça login ou cadastre-se para acessar a loja</h1>
+        <p>Você precisa entrar na sua conta ou criar um cadastro antes de acessar esta área.</p>
         <div style={{ display: "flex", justifyContent: "center", gap: 12 }}>
           <Link to="/login">Fazer login</Link>
           <Link to="/cadastro">Criar cadastro</Link>
@@ -28,6 +29,18 @@ function RotaProtegida() {
 }
 
 function App() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const navigation = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+
+    if (navigation?.type === "reload" && window.location.pathname !== "/login") {
+      navigate("/", { replace: true });
+    }
+  }, [navigate]);
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
