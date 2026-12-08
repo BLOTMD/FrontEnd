@@ -5,6 +5,10 @@ import "./index.css";
 import App from "./App.tsx";
 import { CartProvider } from "./context/CartContext";
 
+// O token vale apenas enquanto o app permanece aberto na mesma navegação.
+// Acessos diretos pela barra de endereço e recarregamentos exigem novo login.
+sessionStorage.removeItem("token");
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
