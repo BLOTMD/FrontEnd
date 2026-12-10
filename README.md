@@ -2,9 +2,9 @@
 
 # João e Gabriel
  
-## Frontend de uma loja online de harware
+## O projeto deve proporcionar ao usuario uma variedade de funcionalidades na hora de montar um computador além de facilitar essa montagem.
 
-## Loja feita como projeto inicial para aprender e melhorar as habilidades de programação
+## Observações: O projeto ainda não todas as funcionalidades selecionadas faltando algumas páginas e aprimorar algumas coisas como variedade e conectividade de todo o site em si.
 
 ## easypc
 
