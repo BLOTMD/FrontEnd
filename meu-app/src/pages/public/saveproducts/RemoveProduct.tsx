@@ -70,6 +70,7 @@ export default function RemoveProduct() {
         )}
         <button className={style.botao} type="submit" disabled={enviando || !produtoSelecionado}>{enviando ? "Removendo..." : "Remover produto"}</button>
         <Link className={style.link} to="/saveProdutos">Voltar ao cadastro</Link>
+        <Link className={style.link} to="/editarProduto">Editar produto</Link>
       </form>
     </div>
   );

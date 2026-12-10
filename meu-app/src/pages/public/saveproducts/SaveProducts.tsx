@@ -91,6 +91,7 @@ export default function SaveProducts() {
         </fieldset>
         <button className={style.botao} type="submit" disabled={enviando}>{enviando ? "Cadastrando..." : "Cadastrar produto"}</button>
         <Link className={style.link} to="/removerProduto">Tirar produto da loja</Link>
+        <Link className={style.link} to="/editarProduto">Editar produto cadastrado</Link>
       </form>
     </div>
   );

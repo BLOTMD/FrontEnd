@@ -36,6 +36,7 @@ function Login() {
       const resposta: LoginResposta = await Service.POST<LoginInterface, LoginResposta>("login/efetuarLogin", parametros);
 
       if (resposta.sucesso) {
+        
         if (resposta.token) {
           sessionStorage.setItem("token", resposta.token);
         } else {
