@@ -3,6 +3,7 @@ import style from "./SaveProducts.module.css";
 import { Service } from "../../../component/service/Service";
 import { Link } from "react-router-dom";
 
+
 type Detalhe = { chave: string; valor: string };
 type NovoProduto = {
   codigo: string;
@@ -26,6 +27,7 @@ export default function SaveProducts() {
 
   function atualizar(campo: keyof NovoProduto, valor: string) {
     setProduto((atual) => ({ ...atual, [campo]: valor }));
+
   }
 
   async function cadastrar(event: FormEvent<HTMLFormElement>) {
