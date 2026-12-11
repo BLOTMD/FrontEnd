@@ -5,24 +5,49 @@
 //      Service.PATCH("api/users/42", { nome: "Ana Lima" })
 //      Service.DELETE("api/users/42")
 
+enum MetodoHttp {
+  GET = "GET",
+  POST = "POST",
+  PUT = "PUT",
+  DELETE = "DELETE",
+  PATCH = "PATCH",
+}
+
 const BASE_URL = "http://localhost:3000"
 
-// Cabeçalhos padrão enviados em toda requisição
+
 function defaultHeaders(): HeadersInit {
-  const token = localStorage.getItem("token")
+  const token = sessionStorage.getItem("token")
   return {
     "Content-Type": "application/json",
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   }
 }
 
-// Trata a resposta: lança erro se status >= 400
+function extractErrorMessage(data: unknown, fallback: string) {
+  if (typeof data === "string") return data || fallback
+
+  if (data && typeof data === "object") {
+    const response = data as { mensagem?: unknown; message?: unknown; erro?: unknown; error?: unknown }
+    const message = response.mensagem ?? response.message ?? response.erro ?? response.error
+
+    if (typeof message === "string" && message.trim()) return message
+  }
+
+  return fallback
+}
+
+
 async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
-    const message = await res.text().catch(() => `HTTP ${res.status}`)
-    throw new Error(message || `HTTP ${res.status}`)
+    const contentType = res.headers.get("content-type") ?? ""
+    const data = contentType.includes("application/json")
+      ? await res.json().catch(() => null)
+      : await res.text().catch(() => "")
+
+    throw new Error(extractErrorMessage(data, `HTTP ${res.status}`))
   }
-  // 204 No Content não tem corpo
+
   if (res.status === 204) return undefined as T
   return res.json() as Promise<T>
 }
@@ -42,7 +67,7 @@ export const Service = {
   ): Promise<TResponse> {
     const url = `${BASE_URL}/${path}${toQueryString(params)}`
     const res = await fetch(url, {
-      method: "GET",
+      method: MetodoHttp.GET,
       headers: defaultHeaders(),
     })
     return handleResponse<TResponse>(res)
@@ -54,7 +79,7 @@ export const Service = {
     body?: TBody
   ): Promise<TResponse> {
     const res = await fetch(`${BASE_URL}/${path}`, {
-      method: "POST",
+      method: MetodoHttp.POST,
       headers: defaultHeaders(),
       body: body ? JSON.stringify(body) : undefined,
     })
@@ -67,7 +92,7 @@ export const Service = {
     body?: TBody
   ): Promise<TResponse> {
     const res = await fetch(`${BASE_URL}/${path}`, {
-      method: "PUT",
+      method: MetodoHttp.PUT,
       headers: defaultHeaders(),
       body: body ? JSON.stringify(body) : undefined,
     })
@@ -80,7 +105,7 @@ export const Service = {
     body?: Partial<TBody>
   ): Promise<TResponse> {
     const res = await fetch(`${BASE_URL}/${path}`, {
-      method: "PATCH",
+      method: MetodoHttp.PATCH,
       headers: defaultHeaders(),
       body: body ? JSON.stringify(body) : undefined,	
     })
@@ -88,10 +113,11 @@ export const Service = {
   },
 
   // DELETE — sem corpo, só a URL com o id
-  async DELETE<TResponse = void>(path: string): Promise<TResponse> {
+  async DELETE<TResponse = void, TBody = unknown>(path: string, body?: TBody): Promise<TResponse> {
     const res = await fetch(`${BASE_URL}/${path}`, {
-      method: "DELETE",
+      method: MetodoHttp.DELETE,
       headers: defaultHeaders(),
+      body: body ? JSON.stringify(body) : undefined,
     })
     return handleResponse<TResponse>(res)
   },
