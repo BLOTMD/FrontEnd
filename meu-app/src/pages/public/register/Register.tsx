@@ -1,8 +1,8 @@
 import { useState } from "react";
-import style from "./Cadastro.module.css";
+import style from "./Register.module.css";
 import { useNavigate } from "react-router-dom";
 import { Service } from "../../../components/services/services";
-import type { CadastroInterface } from "../../../interfaces/Cadastro";
+import type { CadastroInterface } from "../../../interfaces/Register";
 import Button from "../../../component/button/Button";
 
 type CadastroResposta = {
@@ -120,7 +120,7 @@ function Cadastro() {
     else if (!emailRegex.test(usuario.email)) novosErros.email = "Email inválido";
 
     if (!usuario.senha.trim()) novosErros.senha = "Informe sua senha";
-    else if (usuario.senha.length < 6) novosErros.senha = "Senha deve ter no mínimo 6 caracteres";
+    else if (usuario.senha.length < 8) novosErros.senha = "Senha deve ter no mínimo 8 caracteres";
 
     if (!usuario.confirmarSenha.trim()) novosErros.confirmarSenha = "Confirme sua senha";
     else if (usuario.senha !== usuario.confirmarSenha) novosErros.confirmarSenha = "As senhas não coincidem";
